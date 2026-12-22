@@ -466,6 +466,22 @@ h3 { font-family:var(--texto); }
     <p class="tecno"><b>Tecnologias:</b> Python · pyserial · tkinter</p>
     <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Protocolo binário: formato das mensagens e significado dos bytes descobertos por teste e comparação</li><li>Comandos desconhecidos testados com os perigosos já conhecidos fora da lista</li><li>Um campo que parecia número binário guardava dígitos decimais. Comparar leituras seguidas do aparelho parado mostrou qual interpretação estava certa</li><li>Mensagens de tamanho variável, validadas pelo tamanho exato em exemplos diferentes</li></ul></details>
     <div class="outro">
+      <h3>Engenharia reversa de firmware</h3>
+      <p class="simples">Abri o firmware de um aparelho e entendi, byte a byte, <strong>como ele é montado por dentro</strong>.</p>
+      <div class="demo">
+        <div class="fluxo">
+          <ol>
+            <li><strong>1. Desmontar</strong><br>Traduzir o código de máquina ARM e mapear onde cada função fica</li>
+            <li><strong>2. Reempacotar</strong><br>Remontar o arquivo idêntico ao de fábrica: mesma compressão e verificação</li>
+            <li><strong>3. Gravar por OTA</strong><br>Enviar pelo ar, com conferência que recusa uma gravação incompleta</li>
+          </ol>
+        </div>
+      </div>
+      <dl class="medidas"><div><dt>linhas de assembly traduzido</dt><dd>82 mil</dd></div><div><dt>reempacotado idêntico ao de fábrica</dt><dd>byte a byte</dd></div><div><dt>entrega por OTA conferida</dt><dd>CRC</dd></div></dl>
+      <p class="tecno"><b>Tecnologias:</b> ARM Thumb-2 · desmontagem · LZMA · CRC-32 · OTA</p>
+      <p class="nota">Estudo da estrutura do firmware. Sem expor aparelho, fabricante ou dados.</p>
+    </div>
+    <div class="outro">
       <h3>Outro desafio: um histórico que denuncia alteração</h3>
       <p class="simples">Se alguém muda um registro direto no banco, o sistema <strong>aponta onde</strong>.</p>
       <div class="demo">
