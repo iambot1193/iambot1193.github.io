@@ -245,13 +245,23 @@ h3 { font-family:var(--texto); }
     <p class="simples">O pedido da loja entra no ERP <strong>sem ninguém digitar</strong>.</p>
     <div class="demo">
       <figure>
-        <div class="fluxo">
-          <ol>
-            <li><strong>Mercado Livre</strong> avisa que houve uma venda</li>
-            <li><strong>pontelo</strong> confere se o pedido já existe</li>
-            <li><strong>Bling</strong> recebe o pedido uma única vez</li>
-          </ol>
-        </div>
+        <svg viewBox="0 0 760 132" role="img" aria-labelledby="t-integ" style="width:100%;height:auto;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace">
+          <title id="t-integ">A venda no Mercado Livre vira pedido no Bling pelo pontelo, sem duplicar</title>
+          <rect x="10" y="30" width="210" height="72" rx="10" fill="#262a21" stroke="#383b32"/>
+          <text x="115" y="62" fill="#ff7a2f" font-size="17" font-weight="700" text-anchor="middle">Mercado Livre</text>
+          <text x="115" y="85" fill="#aeb0a3" font-size="13" text-anchor="middle">avisa a venda</text>
+          <line x1="224" y1="66" x2="266" y2="66" stroke="#ff7a2f" stroke-width="2.5"/>
+          <polygon points="275,66 264,60 264,72" fill="#ff7a2f"/>
+          <rect x="275" y="30" width="210" height="72" rx="10" fill="#262a21" stroke="#383b32"/>
+          <text x="380" y="62" fill="#ff7a2f" font-size="17" font-weight="700" text-anchor="middle">pontelo</text>
+          <text x="380" y="85" fill="#aeb0a3" font-size="13" text-anchor="middle">confere e não duplica</text>
+          <line x1="489" y1="66" x2="531" y2="66" stroke="#ff7a2f" stroke-width="2.5"/>
+          <polygon points="540,66 529,60 529,72" fill="#ff7a2f"/>
+          <rect x="540" y="30" width="210" height="72" rx="10" fill="#262a21" stroke="#383b32"/>
+          <text x="645" y="62" fill="#ff7a2f" font-size="17" font-weight="700" text-anchor="middle">Bling (ERP)</text>
+          <text x="645" y="85" fill="#aeb0a3" font-size="13" text-anchor="middle">cria o pedido 1×</text>
+          <text x="380" y="124" fill="#aeb0a3" font-size="13" text-anchor="middle">Barreiras contra duplicidade: id único · vínculo no banco · busca antes de criar</text>
+        </svg>
         <figcaption>Teste com sistemas simulados. A criação de pedido foi validada no Bling real; a conexão com o Mercado Livre real ainda não foi testada.</figcaption>
       </figure>
     </div>
@@ -348,6 +358,16 @@ h3 { font-family:var(--texto); }
         <div><h3>O problema</h3><p>Três pessoas vigiavam equipamentos críticos e reiniciavam na mão, com hora extra.</p></div>
         <div><h3>A solução</h3><p>Um serviço checa cada equipamento a cada minuto e reinicia sozinho quando encontra o problema.</p></div>
       </div>
+      <figure>
+        <svg viewBox="0 0 720 60" role="img" aria-label="Antes: três pessoas vigiando com hora extra. Depois: um serviço a cada minuto." style="width:100%;height:auto;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace">
+          <rect x="0" y="12" width="300" height="40" rx="20" fill="#1c1f18" stroke="#383b32"/>
+          <text x="150" y="37" fill="#aeb0a3" font-size="13.5" text-anchor="middle">3 pessoas vigiando, hora extra</text>
+          <line x1="318" y1="32" x2="392" y2="32" stroke="#ff7a2f" stroke-width="2.5"/>
+          <polygon points="401,32 390,26 390,38" fill="#ff7a2f"/>
+          <rect x="410" y="12" width="310" height="40" rx="20" fill="none" stroke="#ff7a2f"/>
+          <text x="565" y="37" fill="#ff9a5f" font-size="13.5" text-anchor="middle">1 serviço, a cada 1 minuto</text>
+        </svg>
+      </figure>
     </div>
     <div class="real">
       <p class="grande">6 h <small>/ semana</small></p>
@@ -355,6 +375,16 @@ h3 { font-family:var(--texto); }
         <div><h3>O problema</h3><p>Alguém cruzava na mão dados de 6 sistemas para decidir o que precisava de ação.</p></div>
         <div><h3>A solução</h3><p>O processo reúne os dados, decide e executa, com trava contra dado desatualizado.</p></div>
       </div>
+      <figure>
+        <svg viewBox="0 0 720 60" role="img" aria-label="Antes: seis sistemas cruzados à mão. Depois: um processo decide e executa." style="width:100%;height:auto;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace">
+          <rect x="0" y="12" width="300" height="40" rx="20" fill="#1c1f18" stroke="#383b32"/>
+          <text x="150" y="37" fill="#aeb0a3" font-size="13.5" text-anchor="middle">6 sistemas cruzados à mão</text>
+          <line x1="318" y1="32" x2="392" y2="32" stroke="#ff7a2f" stroke-width="2.5"/>
+          <polygon points="401,32 390,26 390,38" fill="#ff7a2f"/>
+          <rect x="410" y="12" width="310" height="40" rx="20" fill="none" stroke="#ff7a2f"/>
+          <text x="565" y="37" fill="#ff9a5f" font-size="13.5" text-anchor="middle">1 processo decide e executa</text>
+        </svg>
+      </figure>
     </div>
     <div class="real">
       <p class="grande">22 dias <small>de comparação</small></p>
@@ -362,6 +392,16 @@ h3 { font-family:var(--texto); }
         <div><h3>O problema</h3><p>Um robô de navegador coletava dados de um portal e dependia de um computador ligado com o navegador aberto.</p></div>
         <div><h3>A solução</h3><p>Troquei o robô pela API oficial. Antes de desligar o antigo, comparei 22 dias de dados dos dois: nada que o robô coletou faltou na API.</p></div>
       </div>
+      <figure>
+        <svg viewBox="0 0 720 60" role="img" aria-label="Antes: robô dependia de um PC ligado o tempo todo. Depois: API oficial, 22 dias sem diferença." style="width:100%;height:auto;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace">
+          <rect x="0" y="12" width="300" height="40" rx="20" fill="#1c1f18" stroke="#383b32"/>
+          <text x="150" y="37" fill="#aeb0a3" font-size="13.5" text-anchor="middle">robô, PC ligado o tempo todo</text>
+          <line x1="318" y1="32" x2="392" y2="32" stroke="#ff7a2f" stroke-width="2.5"/>
+          <polygon points="401,32 390,26 390,38" fill="#ff7a2f"/>
+          <rect x="410" y="12" width="310" height="40" rx="20" fill="none" stroke="#ff7a2f"/>
+          <text x="565" y="37" fill="#ff9a5f" font-size="13.5" text-anchor="middle">API oficial · 22 dias, 0 diferença</text>
+        </svg>
+      </figure>
     </div>
   </div>
 </section>
@@ -447,13 +487,25 @@ h3 { font-family:var(--texto); }
       <h3>GeoTrack: onde o sinal de celular chega, por veículo</h3>
       <p class="simples">Para cada veículo de uma frota, diz se um rastreador comum <strong>basta</strong> ou se precisa de satélite.</p>
       <div class="demo">
-        <div class="fluxo">
-          <ol>
-            <li><strong>1. Modelar o terreno</strong><br>Relevo e prédios reais entram no cálculo, não só a distância em linha reta</li>
-            <li><strong>2. Calcular a cobertura</strong><br>O modelo de propagação de rádio estima o sinal em cada ponto e ao longo da rota</li>
-            <li><strong>3. Decidir por veículo</strong><br>Rastreador comum onde o sinal alcança; híbrido com satélite onde falha</li>
-          </ol>
-        </div>
+        <figure>
+          <svg viewBox="0 0 760 132" role="img" aria-labelledby="t-geo" style="width:100%;height:auto;font-family:Consolas,'Cascadia Mono',ui-monospace,monospace">
+            <title id="t-geo">Do terreno ao modelo de rádio até a decisão do rastreador por veículo</title>
+            <rect x="10" y="30" width="210" height="72" rx="10" fill="#262a21" stroke="#383b32"/>
+            <text x="115" y="62" fill="#ff7a2f" font-size="17" font-weight="700" text-anchor="middle">Terreno + prédios</text>
+            <text x="115" y="85" fill="#aeb0a3" font-size="13" text-anchor="middle">relevo real no cálculo</text>
+            <line x1="224" y1="66" x2="266" y2="66" stroke="#ff7a2f" stroke-width="2.5"/>
+            <polygon points="275,66 264,60 264,72" fill="#ff7a2f"/>
+            <rect x="275" y="30" width="210" height="72" rx="10" fill="#262a21" stroke="#383b32"/>
+            <text x="380" y="62" fill="#ff7a2f" font-size="17" font-weight="700" text-anchor="middle">ITU-R P.1812-8</text>
+            <text x="380" y="85" fill="#aeb0a3" font-size="13" text-anchor="middle">sinal em cada ponto</text>
+            <line x1="489" y1="66" x2="531" y2="66" stroke="#ff7a2f" stroke-width="2.5"/>
+            <polygon points="540,66 529,60 529,72" fill="#ff7a2f"/>
+            <rect x="540" y="30" width="210" height="72" rx="10" fill="#262a21" stroke="#383b32"/>
+            <text x="645" y="62" fill="#ff7a2f" font-size="17" font-weight="700" text-anchor="middle">Decisão</text>
+            <text x="645" y="85" fill="#aeb0a3" font-size="13" text-anchor="middle">celular ou híbrido</text>
+            <text x="380" y="124" fill="#aeb0a3" font-size="13" text-anchor="middle">Por veículo, ao longo da rota: % de quilômetros sem sinal decide o rastreador</text>
+          </svg>
+        </figure>
       </div>
       <div class="caso">
         <div><h3>O problema</h3><p>Escolher o rastreador para uma frota que roda no interior. Errar significa veículo sem posição no meio da estrada, e o modelo caro e desnecessário onde o celular já bastava.</p></div>
