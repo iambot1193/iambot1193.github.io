@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felipe Lopes: automação, integração e bots</title>
+<meta name="description" content="Robôs que preenchem planilha, integração entre sistemas, bots de WhatsApp e Telegram com IA e painéis de dados. Veja cada um funcionando.">
+<meta property="og:title" content="Felipe Lopes: automação, integração e bots">
+<meta property="og:description" content="Veja cada tipo de trabalho funcionando, com demonstração.">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<style>
+:root { --fundo:#12140f; --tinta:#f1eee3; --apoio:#aeb0a3; --linha:#383b32; --faixa:#1c1f18; --cartao:#262a21; --acao:#ff7a2f; --sobre-acao:#16120e; --forte:#ff9a5f;
+  --texto:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; --titulo:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace; color-scheme:dark; }
+
+* { box-sizing:border-box; }
+html { scrollbar-gutter:stable; overflow-anchor:none; }
+body { margin:0; background:var(--fundo); color:var(--tinta); font:1.0625rem/1.6 var(--texto); }
+.largura { max-width:1480px; margin:0 auto; padding:0 1.25rem; }
+a { color:var(--acao); text-underline-offset:.2em; }
+:focus-visible { outline:3px solid var(--acao); outline-offset:3px; }
+h1,h2,h3 { font-family:var(--titulo); line-height:1.15; text-wrap:balance; margin:0; }
+h1 { font-size:clamp(2.6rem,7vw,4.4rem); letter-spacing:-.02em; }
+h2 { font-size:clamp(1.25rem,2.6vw,1.6rem); }
+h3 { font-size:1.1rem; }
+p { margin:.8rem 0 0; max-width:62ch; }
+strong { color:var(--forte); font-weight:700; }
+img { display:block; max-width:100%; height:auto; }
+figure { margin:0; min-width:0; }
+figure img, .fluxo { border:1px solid var(--linha); }
+figcaption, .nota { color:var(--apoio); font-size:.9rem; margin-top:.6rem; }
+.links { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.4rem; font-weight:600; }
+.botao { padding:.7rem 1.2rem; background:var(--acao); color:var(--sobre-acao); text-decoration:none; }
+.botao:hover { text-decoration:underline; }
+
+.abertura { padding:3.5rem 0 3rem; border-bottom:3px solid var(--acao); }
+.abertura a:not(.botao) { color:inherit; }
+.papel { color:var(--forte); font-size:clamp(1.25rem,3vw,1.7rem); font-weight:700; line-height:1.3; margin-top:.5rem; }
+.chamada { font-size:clamp(1.15rem,2.2vw,1.35rem); line-height:1.5; }
+.fatos { list-style:none; margin:1.4rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem 1.8rem; color:var(--apoio); }
+.abertura .links { margin-top:1.6rem; }
+
+.servicos { padding:3rem 0; }
+.servicos > .largura > h2 { text-align:center; }
+.botoes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+.botoes[hidden], .servico[hidden] { display:none; }
+.botoes button { display:grid; grid-template-rows:1fr auto; place-items:center; gap:.8rem; height:8.5rem; padding:1.2rem .8rem; border:1px solid var(--linha); border-radius:0; background:var(--faixa); color:var(--tinta); font:700 1.15rem/1.25 var(--texto); text-align:center; text-wrap:balance; cursor:pointer; }
+.botoes button::after { content:""; width:.75rem; height:.75rem; border:solid var(--acao); border-width:0 3px 3px 0; transform:translateY(-.12rem) rotate(45deg); }
+.botoes button:hover { border-color:var(--acao); }
+.botoes button[aria-expanded="true"] { background:var(--acao); border-color:var(--acao); color:var(--sobre-acao); }
+.botoes button[aria-expanded="true"]::after { border-color:var(--sobre-acao); transform:translateY(.12rem) rotate(225deg); }
+.servico { padding-top:3rem; animation:desce .25s ease-out; }
+.servico > .largura > h2 { font-size:clamp(1.6rem,3.5vw,2.2rem); }
+.servico h2, .servico .simples, .servico .nota, .servico figcaption { text-align:center; margin-inline:auto; }
+.simples { font-size:clamp(1.15rem,2.2vw,1.4rem); line-height:1.45; max-width:44ch; text-wrap:balance; }
+.demo { max-width:1040px; margin:2rem auto 0; }
+.demo.par { max-width:none; display:grid; gap:1.75rem; align-items:start; }
+.servico .largura > .links { justify-content:center; max-width:none; margin-top:1.5rem; }
+.detalhe { max-width:760px; margin:3rem auto 0; }
+.detalhe ul { margin:.8rem 0 0; padding-left:1.15rem; }
+.detalhe li { margin:.45rem 0; }
+.detalhe h3 { font-size:1.3rem; }
+.tecnico { padding-top:2rem; border-top:1px solid var(--linha); margin-top:2rem; }
+.tecnico ul, .tecnico p { color:var(--apoio); font-size:1rem; }
+.tecnico b { color:var(--tinta); }
+@keyframes desce { from { opacity:0; transform:translateY(-1rem); } }
+.conteudo { display:grid; gap:2rem; align-items:start; padding-top:1.5rem; }
+
+.fluxo { padding:1.4rem; background:var(--faixa); }
+.fluxo ol { list-style:none; margin:0; padding:0; }
+.fluxo li { margin:0; padding:.8rem 1rem; background:var(--cartao); border:1px solid var(--linha); }
+.fluxo li + li { margin-top:.6rem; }
+.fluxo dl { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.4rem 0 0; }
+.fluxo dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end; }
+.fluxo dd { margin:0; font-size:1.7rem; font-weight:700; line-height:1.2; }
+.fluxo dt { color:var(--apoio); font-size:.9rem; line-height:1.35; }
+.duas { display:grid; grid-template-columns:minmax(0,3.5fr) minmax(0,1fr); gap:.8rem; align-items:start; }
+
+@media (min-width:700px) {
+  .botoes { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; }
+  .botoes button { height:10rem; font-size:1.15rem; }
+}
+@media (min-width:860px) {
+  .conteudo.casos { grid-template-columns:1fr 1fr; max-width:1120px; gap:3rem; }
+  .demo.par { grid-template-columns:1fr 1fr; }
+  .fluxo ol { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .fluxo li + li { margin-top:0; }
+  .fluxo dl { text-align:center; }
+  .abertura .largura { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4rem; align-items:center; }
+}
+@media (min-width:1000px) {
+  .largura { padding-inline:2.5rem; }
+}
+@media (prefers-reduced-motion:reduce) { .servico { animation:none; } }
+
+:root { --apoio:#d1d5db; --tinta:#f3f4f6; }
+h1 { word-spacing:-.3em; }
+h3 { font-family:var(--texto); }
+.abertura .botao { display:inline-flex; align-items:center; gap:.6rem; border:2px solid var(--acao); }
+.abertura .botao.vazado { background:none; border-color:#7b7f73; color:var(--tinta); }
+.abertura .botao.vazado:hover { border-color:var(--acao); }
+.impacto { padding:3rem 0 0; }
+.impacto h2 { text-align:center; }
+.numeros { display:grid; gap:1.5rem; margin-top:1.5rem; }
+.cartao { padding:1.6rem; background:var(--faixa); border:1px solid var(--linha); }
+.cartao p { margin-top:.6rem; }
+.grande { color:var(--acao); font-size:clamp(2.2rem,4.5vw,3.4rem); font-weight:800; line-height:1.1; letter-spacing:-.02em; margin:0; }
+.grande small { font-size:.5em; font-weight:700; letter-spacing:0; }
+.abertura { padding:5rem 0 4.5rem; }
+.papel { font-size:clamp(1.5rem,3.6vw,2.2rem); margin-top:1rem; }
+.chamada { margin-top:1.4rem; }
+.pilha { color:var(--tinta); font-weight:600; margin-top:1.4rem; }
+.cartao p { font-size:1rem; line-height:1.45; }
+.cartao p.grande { font-size:clamp(2rem,3.4vw,3rem); line-height:1.1; margin:0; }
+.servicos { padding:4.5rem 0; }
+.impacto { padding-top:4rem; }
+.botoes button small { display:block; margin-top:.5rem; color:var(--apoio); font-size:.9rem; font-weight:400; line-height:1.35; }
+.botoes button[aria-expanded="true"] small { color:inherit; }
+.botoes button { height:auto; min-height:11rem; }
+.servico { padding-top:4.5rem; }
+.tipo { text-align:center; color:var(--apoio); margin:0 auto .5rem; }
+.servico > .largura > h2 { font-size:clamp(1.8rem,4vw,2.6rem); }
+.demo, .demo.par { display:block; max-width:1200px; margin-top:2.5rem; }
+.demo.par { max-width:960px; }
+.demo figure + figure { margin-top:2.5rem; }
+.demo.par img, .demo .recorte { width:100%; }
+.caso { display:grid; gap:2rem; max-width:1100px; margin:3.5rem auto 0; }
+.caso h3 { font-size:1.4rem; }
+.caso p { font-size:1.1rem; }
+.medidas { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1.5rem; max-width:1100px; margin:3rem auto 0; }
+.medidas div { display:flex; flex-direction:column-reverse; justify-content:flex-end; padding-top:1rem; border-top:3px solid var(--acao); }
+.medidas dd { margin:0; color:var(--tinta); font-size:clamp(1.7rem,3vw,2.4rem); font-weight:800; line-height:1.15; }
+.medidas dt { color:var(--apoio); }
+.tecno, .mais { max-width:1100px; margin:2.5rem auto 0; }
+.mais { border:1px solid var(--linha); background:var(--faixa); }
+.mais summary { padding:1rem 1.2rem; font-weight:700; cursor:pointer; }
+.mais ul { margin:0; padding:0 1.5rem 1.2rem 2.4rem; color:var(--apoio); }
+.mais li { margin:.45rem 0; }
+.servico .outro > .links.codigo, .servico .largura > .links.codigo { justify-content:flex-start; max-width:1100px; margin-inline:auto; }
+.real { margin-top:3.5rem; }
+.real .grande { text-align:center; }
+.real .caso { margin-top:1.5rem; }
+@media (min-width:600px) { .numeros { grid-template-columns:1fr 1fr; } }
+@media (min-width:860px) { .caso { grid-template-columns:1fr 1fr; gap:3.5rem; } }
+@media (min-width:1000px) { .numeros { grid-template-columns:repeat(4,1fr); } }
+/* PC: os oito na mesma linha */
+@media (min-width:1180px) { .botoes { grid-template-columns:repeat(8,minmax(0,1fr)); gap:clamp(.7rem,1vw,1.25rem); } .botoes button { padding-inline:.5rem; font-size:clamp(1rem,1.25vw,1.25rem); } }
+.passos { list-style:none; display:grid; gap:1.5rem; margin:1.5rem 0 0; padding:0; }
+.passos li { padding-top:1rem; border-top:3px solid var(--acao); }
+.passos p { margin-top:.4rem; color:var(--apoio); }
+@media (min-width:860px) { .passos { grid-template-columns:repeat(3,1fr); } }
+.outro { margin-top:4.5rem; padding-top:3.5rem; border-top:1px solid var(--linha); }
+.outro > h3 { font-size:clamp(1.4rem,3vw,1.8rem); text-align:center; }
+</style>
+</head>
+<body>
+<header class="abertura">
+  <div class="largura">
+    <div>
+      <p class="tipo">Disponível para freelance e CLT · Remoto</p>
+      <h1>Felipe Lopes</h1>
+      <p class="papel">Desenvolvedor Back-end · Automação · Integrações com IA</p>
+      <p class="chamada">Transformo trabalho manual em sistema que roda sozinho: robôs, integrações, bots com IA e engenharia reversa. No emprego atual, sou o <strong>único desenvolvedor de 4 portais</strong> em produção.</p>
+      <p class="links"><a class="botao" href="https://www.linkedin.com/in/felipeglopes1193/"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Falar no LinkedIn</a> <a class="botao vazado" href="https://github.com/iambot1193"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Ver GitHub</a></p>
+    </div>
+    <div>
+      <p>Comecei no estoque de uma empresa de tecnologia. Ao ver tarefas repetitivas, passei a automatizá-las e depois a desenvolver os portais que os clientes da empresa usam.</p>
+      <p>Uno desenvolvimento de software e conhecimento prático de operação.</p>
+      <p class="pilha">Python · Node.js · SQL · APIs · Automação · IA</p>
+      <p>Campo Grande, MS. Atendo remoto. Cursando Ciência da Computação.</p>
+    </div>
+  </div>
+</header>
+
+<section class="impacto">
+  <div class="largura">
+    <h2>Impacto na operação</h2>
+    <div class="numeros">
+      <div class="cartao"><p class="grande">R$ 36 mil</p><p>por ano: economia estimada em horas extras</p></div>
+      <div class="cartao"><p class="grande">6 h</p><p>por semana de rotina manual automatizada</p></div>
+      <div class="cartao"><p class="grande">4 portais</p><p>em uso por clientes, como único desenvolvedor</p></div>
+      <div class="cartao"><p class="grande">1 min</p><p>entre cada checagem automática de equipamentos críticos</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="impacto">
+  <div class="largura">
+    <h2>Como eu trabalho</h2>
+    <ol class="passos">
+      <li><h3>1. Você explica a tarefa</h3><p>Qual sistema usa, o que é feito à mão e como o resultado precisa sair.</p></li>
+      <li><h3>2. Combinamos tudo antes</h3><p>O que será entregue, o prazo e o preço ficam definidos antes de começar.</p></li>
+      <li><h3>3. Você testa e eu ajusto</h3><p>Entrego funcionando, você usa no dia a dia e eu ajusto o que foi combinado.</p></li>
+    </ol>
+  </div>
+</section>
+
+<main class="servicos">
+<div class="largura">
+  <h2>Projetos</h2>
+  <div class="botoes" hidden>
+    <button type="button" aria-expanded="false" aria-controls="robos"><span>Robôs e planilhas<small>Planilha sem copiar e colar</small></span></button>
+    <button type="button" aria-expanded="false" aria-controls="integracao"><span>Integração de sistemas<small>Pedido direto no ERP</small></span></button>
+    <button type="button" aria-expanded="false" aria-controls="bots"><span>Bots com IA<small>Mensagem vira tarefa</small></span></button>
+    <button type="button" aria-expanded="false" aria-controls="perguntas"><span>Consulta a dados<small>Pergunta vira relatório</small></span></button>
+    <button type="button" aria-expanded="false" aria-controls="paineis"><span>Painéis<small>Problema visível</small></span></button>
+    <button type="button" aria-expanded="false" aria-controls="casos"><span>Resultados no trabalho<small>Economia em casos reais</small></span></button>
+    <button type="button" aria-expanded="false" aria-controls="desafio"><span>Desafio técnico<small>Engenharia reversa e cobertura de rádio</small></span></button>
+    <button type="button" aria-expanded="false" aria-controls="outros"><span>Mais projetos<small>Jogos, web e mapas</small></span></button>
+  </div>
+</div>
+<section class="servico" id="robos">
+  <div class="largura">
+    <p class="tipo">Projeto próprio</p>
+    <h2>Robôs e planilhas</h2>
+    <p class="simples">O robô entra no sistema, copia os dados e entrega a <strong>planilha pronta e conferida</strong>.</p>
+    <div class="demo par">
+      <figure>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="img/robo-planilha.webp">
+          <img src="img/robo.webp" width="900" height="624" loading="lazy" alt="Robô entra em um sistema com login e percorre as páginas da tabela de clientes">
+        </picture>
+        <figcaption>1. O robô lê o sistema, página por página</figcaption>
+      </figure>
+      <figure>
+        <a href="img/robo-planilha.webp"><img src="img/robo-planilha.webp" width="1094" height="730" loading="lazy" alt="Planilha com cada cadastro marcado como válido em verde ou inválido em vermelho, com o motivo ao lado"></a>
+        <figcaption>2. A planilha sai com o motivo de cada erro</figcaption>
+      </figure>
+    </div>
+    <p class="nota">Sistema e dados fictícios, criados para a demonstração.</p>
+    <div class="caso">
+      <div><h3>O problema</h3><p>Copiar a tabela de um sistema para o Excel, página por página, e conferir cada cadastro à mão.</p></div>
+      <div><h3>A solução</h3><p>Um robô faz login, percorre as páginas, confere CPF, celular e CEP e gera a planilha com o motivo de cada erro. Pode rodar sozinho em horário marcado.</p></div>
+    </div>
+    <dl class="medidas"><div><dt>cadastros lidos no teste</dt><dd>57</dd></div><div><dt>erros apontados</dt><dd>15</dd></div><div><dt>tempo do robô</dt><dd>< 10 s</dd></div></dl>
+    <p class="tecno"><b>Tecnologias:</b> Python · Playwright · openpyxl · FastAPI (sistema de demonstração) · Agendador do Windows</p>
+    <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Espera a tabela carregar de verdade, sem tempo fixo, e avança até o botão “Próxima” ser desabilitado</li><li>CPF validado pelo dígito verificador; CEP consultado na ViaCEP, com cache e pausa entre consultas</li><li>Se o login for recusado, para e avisa, em vez de gerar uma planilha vazia</li><li>A senha fica em variável de ambiente, fora do código</li></ul></details>
+  </div>
+</section>
+
+<section class="servico" id="integracao">
+  <div class="largura">
+    <p class="tipo">Projeto próprio</p>
+    <h2>Integração de sistemas</h2>
+    <p class="simples">O pedido da loja entra no ERP <strong>sem ninguém digitar</strong>.</p>
+    <div class="demo">
+      <figure>
+        <div class="fluxo">
+          <ol>
+            <li><strong>Mercado Livre</strong> avisa que houve uma venda</li>
+            <li><strong>pontelo</strong> confere se o pedido já existe</li>
+            <li><strong>Bling</strong> recebe o pedido uma única vez</li>
+          </ol>
+        </div>
+        <figcaption>Teste com sistemas simulados. A criação de pedido foi validada no Bling real; a conexão com o Mercado Livre real ainda não foi testada.</figcaption>
+      </figure>
+    </div>
+    <div class="caso">
+      <div><h3>O problema</h3><p>Digitar no ERP o pedido que já está na loja e correr o risco de vender um item sem estoque.</p></div>
+      <div><h3>A solução</h3><p>Um integrador recebe o aviso da venda, cria o pedido no ERP sem duplicar e atualiza o estoque do anúncio. Se algo falha, tenta de novo e avisa.</p></div>
+    </div>
+    <dl class="medidas"><div><dt>pedidos no teste simulado</dt><dd>1.000</dd></div><div><dt>duplicados</dt><dd>0</dd></div><div><dt>perdidos</dt><dd>0</dd></div></dl>
+    <p class="tecno"><b>Tecnologias:</b> Python · FastAPI · PostgreSQL · Redis · Docker</p>
+    <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Três barreiras contra duplicidade: aviso com id único, tabela de vínculos e busca no ERP antes de criar</li><li>Fila com novas tentativas de 30 segundos a 6 horas; o que esgota vai para uma fila de falhas, com reprocessamento pelo painel</li><li>Conciliação a cada hora, para pegar o que o webhook perdeu</li><li>OAuth 2.0 com renovação automática e tokens cifrados no banco</li><li>No teste de carga, 20% das chamadas falhavam de propósito: 996 pedidos entraram na primeira passada e 4 após reprocessamento</li></ul></details>
+    <p class="links codigo"><a href="https://github.com/iambot1193/pontelo">Ver o código do pontelo</a></p>
+  </div>
+</section>
+
+<section class="servico" id="bots">
+  <div class="largura">
+    <p class="tipo">Projeto próprio</p>
+    <h2>Bots com IA</h2>
+    <p class="simples">A mensagem do WhatsApp ou Telegram <strong>vira tarefa com prazo</strong>.</p>
+    <div class="demo">
+      <figure>
+        <div class="duas">
+          <a href="img/dumpbox-ia.webp"><img src="img/dumpbox-ia.webp" width="1200" height="760" loading="lazy" alt="Tela do dumpbox com tarefas organizadas e o assistente movendo uma tarefa de pasta, com botão Desfazer"></a>
+          <a href="img/dumpbox-celular.webp"><img src="img/dumpbox-celular.webp" width="360" height="800" loading="lazy" alt="As mesmas tarefas na tela do celular"></a>
+        </div>
+        <figcaption>O painel que recebe as mensagens, no computador e no celular. Dados de exemplo.</figcaption>
+      </figure>
+    </div>
+    <p class="links"><a class="botao" href="https://iambot1193.github.io/dumpbox/?demo=1">Testar a demonstração (sem a IA)</a></p>
+    <div class="caso">
+      <div><h3>O problema</h3><p>Pedidos, recados e prazos chegam por mensagem e se perdem no meio da conversa.</p></div>
+      <div><h3>A solução</h3><p>Um bot recebe a mensagem, e a IA organiza em pasta, prazo e prioridade. Também responde perguntas, e o que ela altera pode ser desfeito.</p></div>
+    </div>
+    <dl class="medidas"><div><dt>de acerto nos prazos</dt><dd>99%</dd></div><div><dt>casos na avaliação</dt><dd>150</dd></div></dl>
+    <p class="tecno"><b>Tecnologias:</b> Python · FastAPI · SQLite · Ollama · PWA</p>
+    <details class="mais"><summary>Detalhes técnicos</summary><ul><li>A IA roda localmente, sem enviar as notas para um serviço de IA na nuvem</li><li>A resposta do modelo é validada por JSON Schema; se a IA falhar, o texto original é mantido para revisão</li><li>A IA só copia o trecho da data, e um código próprio calcula o prazo: 99% de acerto em uma avaliação com 150 casos</li><li>Busca nas notas (RAG) por significado e por palavra exata</li><li>WhatsApp pela API oficial da Meta, com recebimento testado</li></ul></details>
+    <p class="links codigo"><a href="https://github.com/iambot1193/dumpbox">Ver o código do dumpbox</a></p>
+  </div>
+</section>
+
+<section class="servico" id="perguntas">
+  <div class="largura">
+    <p class="tipo">Projeto próprio</p>
+    <h2>Consulta a dados</h2>
+    <p class="simples">Você pergunta em português e a resposta <strong>volta em tabela</strong>.</p>
+    <div class="demo">
+      <figure>
+        <a href="img/chat-sql-recorte.webp"><img src="img/chat-sql-recorte.webp" class="recorte" width="800" height="225" loading="lazy" alt="Pergunta sobre as 5 marcas com mais modelos, respondida com uma tabela e a consulta usada"></a>
+        <figcaption>Pergunta à esquerda, resposta à direita. Dados públicos.</figcaption>
+      </figure>
+    </div>
+    <div class="caso">
+      <div><h3>O problema</h3><p>Depender de alguém técnico toda vez que surge uma pergunta sobre os dados.</p></div>
+      <div><h3>A solução</h3><p>A pergunta em português vira uma consulta ao banco e volta em tabela, que pode ser baixada em CSV.</p></div>
+    </div>
+    <dl class="medidas"><div><dt>a IA não altera os dados</dt><dd>Só leitura</dd></div><div><dt>limite por consulta</dt><dd>5 s</dd></div><div><dt>tentativas de correção</dt><dd>3</dd></div></dl>
+    <p class="tecno"><b>Tecnologias:</b> Python · FastAPI · SQLite · Ollama</p>
+    <details class="mais"><summary>Detalhes técnicos</summary><ul><li>O banco é aberto em modo somente leitura, e um filtro recusa comandos perigosos antes da execução</li><li>Se a consulta falha, o erro volta para o modelo corrigir, em até 3 tentativas</li><li>Limite de 5 segundos e 500 linhas por consulta</li><li>A estrutura do banco é lida a cada pergunta, então dá para apontar para outro SQLite sem mudar o código</li></ul></details>
+    <p class="links codigo"><a href="https://github.com/iambot1193/chat-sql">Ver o código do chat-sql</a></p>
+  </div>
+</section>
+
+<section class="servico" id="paineis">
+  <div class="largura">
+    <p class="tipo">Projeto próprio</p>
+    <h2>Painéis</h2>
+    <p class="simples">Seus dados viram gráficos que mostram <strong>onde está o problema</strong>.</p>
+    <div class="demo">
+      <figure>
+        <a href="img/dashboard.webp"><img src="img/dashboard.webp" width="1200" height="760" loading="lazy" alt="Painel com indicadores e gráfico de barras do tempo que cada equipamento ficou fora do ar"></a>
+        <figcaption>Tempo que cada equipamento ficou fora do ar. Dados de exemplo.</figcaption>
+      </figure>
+    </div>
+    <p class="links"><a class="botao" href="https://iambot1193.github.io/observador_anomalias/">Abrir o painel</a></p>
+    <div class="caso">
+      <div><h3>O problema</h3><p>Ter os dados em planilha ou API, mas não enxergar o que precisa de atenção.</p></div>
+      <div><h3>A solução</h3><p>Um painel reúne os indicadores e mostra quais equipamentos mais falharam. Abre direto no navegador.</p></div>
+    </div>
+    <dl class="medidas"><div><dt>arquivo para abrir</dt><dd>1</dd></div><div><dt>servidores para manter</dt><dd>0</dd></div></dl>
+    <p class="tecno"><b>Tecnologias:</b> Python · Chart.js · API REST</p>
+    <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Um script em Python lê os dados e gera um único arquivo HTML</li><li>Não precisa de servidor nem de banco de dados para exibir o painel</li><li>Os dados de consumo de chips vêm de uma API</li></ul></details>
+    <p class="links codigo"><a href="https://github.com/iambot1193/observador_anomalias">Ver o código do painel</a></p>
+  </div>
+</section>
+
+<section class="servico" id="casos">
+  <div class="largura">
+    <p class="tipo">Casos reais</p>
+    <h2>Resultados no trabalho</h2>
+    <p class="simples">Três melhorias em sistemas <strong>usados de verdade</strong>.</p>
+    <div class="real">
+      <p class="grande">R$ 36 mil <small>/ ano</small></p>
+      <div class="caso">
+        <div><h3>O problema</h3><p>Três pessoas vigiavam equipamentos críticos e reiniciavam na mão, com hora extra.</p></div>
+        <div><h3>A solução</h3><p>Um serviço checa cada equipamento a cada minuto e reinicia sozinho quando encontra o problema.</p></div>
+      </div>
+    </div>
+    <div class="real">
+      <p class="grande">6 h <small>/ semana</small></p>
+      <div class="caso">
+        <div><h3>O problema</h3><p>Alguém cruzava na mão dados de 6 sistemas para decidir o que precisava de ação.</p></div>
+        <div><h3>A solução</h3><p>O processo reúne os dados, decide e executa, com trava contra dado desatualizado.</p></div>
+      </div>
+    </div>
+    <div class="real">
+      <p class="grande">22 dias <small>de comparação</small></p>
+      <div class="caso">
+        <div><h3>O problema</h3><p>Um robô de navegador coletava dados de um portal e dependia de um computador ligado com o navegador aberto.</p></div>
+        <div><h3>A solução</h3><p>Troquei o robô pela API oficial. Antes de desligar o antigo, comparei 22 dias de dados dos dois: nada que o robô coletou faltou na API.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="servico" id="desafio">
+  <div class="largura">
+    <p class="tipo">Os projetos mais técnicos que já fiz</p>
+    <h2>Desafio técnico</h2>
+    <p class="simples">Fiz um programa conversar com um aparelho que <strong>não tinha manual</strong>.</p>
+    <div class="demo">
+      <div class="fluxo">
+        <ol>
+          <li><strong>1. Observar</strong><br>Comparar cada ação na ferramenta original com a resposta do aparelho</li>
+          <li><strong>2. Provar</strong><br>Só aceitar uma hipótese depois de confirmar no aparelho real</li>
+          <li><strong>3. Construir</strong><br>Criar um programa próprio, com backup antes de cada gravação</li>
+        </ol>
+      </div>
+    </div>
+    <div class="caso">
+      <div><h3>O problema</h3><p>Um equipamento era configurado por USB, e só a ferramenta do fabricante sabia falar com ele. Ela não mostrava todas as opções nem permitia automatizar, e não havia documentação pública.</p></div>
+      <div><h3>A solução</h3><p>Reconstruí a comunicação por engenharia reversa e fiz um configurador próprio, que lê, altera e acompanha o aparelho ao vivo. Comandos perigosos ficam bloqueados até uma confirmação.</p></div>
+    </div>
+    <dl class="medidas"><div><dt>parâmetros mapeados</dt><dd>90</dd></div><div><dt>confirmados no aparelho</dt><dd>58</dd></div><div><dt>verificações automáticas, sem precisar do aparelho</dt><dd>159</dd></div></dl>
+    <p class="tecno"><b>Tecnologias:</b> Python · pyserial · tkinter</p>
+    <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Protocolo binário: formato das mensagens e significado dos bytes descobertos por teste e comparação</li><li>Comandos desconhecidos testados com os perigosos já conhecidos fora da lista</li><li>Um campo que parecia número binário guardava dígitos decimais. Comparar leituras seguidas do aparelho parado mostrou qual interpretação estava certa</li><li>Mensagens de tamanho variável, validadas pelo tamanho exato em exemplos diferentes</li></ul></details>
+    <div class="outro">
+      <h3>Outro desafio: um histórico que denuncia alteração</h3>
+      <p class="simples">Se alguém muda um registro direto no banco, o sistema <strong>aponta onde</strong>.</p>
+      <div class="demo">
+        <div class="fluxo">
+          <ol>
+            <li><strong>1. Registrar</strong><br>Cada operação é assinada por quem fez e ligada à anterior</li>
+            <li><strong>2. Alterar</strong><br>Alguém muda um registro antigo por fora do sistema</li>
+            <li><strong>3. Detectar</strong><br>A verificação recalcula tudo e mostra o ponto alterado</li>
+          </ol>
+        </div>
+      </div>
+      <p class="nota">Simulador de compra e venda de criptomoedas. Nenhum dinheiro real envolvido.</p>
+      <p class="tecno"><b>Tecnologias:</b> Kotlin · Spring Boot · PostgreSQL · Docker</p>
+      <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Registros encadeados por hash: mudar um ponto quebra a cadeia a partir dali</li><li>Conta por par de chaves Ed25519, sem senha; a chave privada nunca sai do navegador</li><li>O saldo é recalculável a partir do histórico, que é a fonte da verdade</li><li>Um teste com duas ordens simultâneas revelou um erro que permitia gastar o mesmo saldo duas vezes, e eu corrigi</li></ul></details>
+      <p class="links codigo"><a href="https://github.com/iambot1193/cryptrade">Ver o código do cryptrade</a></p>
+    </div>
+
+    <div class="outro">
+      <h3>GeoTrack: onde o sinal de celular chega, por veículo</h3>
+      <p class="simples">Para cada veículo de uma frota, diz se um rastreador comum <strong>basta</strong> ou se precisa de satélite.</p>
+      <div class="demo">
+        <div class="fluxo">
+          <ol>
+            <li><strong>1. Modelar o terreno</strong><br>Relevo e prédios reais entram no cálculo, não só a distância em linha reta</li>
+            <li><strong>2. Calcular a cobertura</strong><br>O modelo de propagação de rádio estima o sinal em cada ponto e ao longo da rota</li>
+            <li><strong>3. Decidir por veículo</strong><br>Rastreador comum onde o sinal alcança; híbrido com satélite onde falha</li>
+          </ol>
+        </div>
+      </div>
+      <div class="caso">
+        <div><h3>O problema</h3><p>Escolher o rastreador para uma frota que roda no interior. Errar significa veículo sem posição no meio da estrada, e o modelo caro e desnecessário onde o celular já bastava.</p></div>
+        <div><h3>A solução</h3><p>Implementei o modelo oficial de propagação de rádio ITU-R P.1812-8, com terreno e prédios reais. O programa calcula a cobertura por ponto e por rota, mostra tudo num mapa com vista 3D e recomenda rastreador comum ou híbrido para cada veículo.</p></div>
+      </div>
+      <dl class="medidas"><div><dt>veículos avaliados</dt><dd>192</dd></div><div><dt>estações de celular na base</dt><dd>2.000+</dd></div><div><dt>trechos de mapa pré-calculados</dt><dd>25 mil</dd></div><div><dt>abertura do mapa, de 41 s para</dt><dd>0,2 s</dd></div></dl>
+      <p class="tecno"><b>Tecnologias:</b> Python · FastAPI · ITU-R P.1812-8 · Three.js · PyInstaller</p>
+      <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Incerteza quantificada por simulação de Monte Carlo (P10, P50, P90), não um número único</li><li>Vista 3D em Three.js: relevo, torres, zona de Fresnel por geometria e a vista a partir da torre</li><li>Rota puxada das malhas oficiais do IBGE para medir a porcentagem de quilômetros sem sinal</li><li>Cálculo pesado pré-computado e em cache; entregue como um instalador único para Windows</li></ul></details>
+      <p class="nota">Ferramenta feita no trabalho, com dado de cliente. Código privado; aqui só a parte técnica, sem os dados.</p>
+    </div>
+  </div>
+</section>
+<section class="servico" id="outros">
+  <div class="largura">
+    <p class="tipo">Projetos próprios</p>
+    <h2>Mais projetos</h2>
+    <p class="simples">Um mod que <strong>desvia dos tiros sozinho</strong>, no meio de até 60 por segundo.</p>
+    <div class="demo">
+      <figure>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="img/autododge-parado.webp">
+          <img src="img/autododge.webp" class="recorte" width="888" height="276" loading="lazy" alt="A mesma chuva de tiros lado a lado: à esquerda o personagem parado leva dano, à direita o mod desvia">
+        </picture>
+        <figcaption>Mesma sequência de tiros. À esquerda, mod desligado e personagem parado. À direita, mod ligado.</figcaption>
+      </figure>
+    </div>
+    <div class="caso">
+      <div><h3>O problema</h3><p>Somar forças que empurram para longe de cada tiro não funciona: elas se anulam quando o perigo vem dos dois lados e jogam o personagem na parede.</p></div>
+      <div><h3>A solução</h3><p>30 vezes por segundo, o mod simula os caminhos possíveis e escolhe o mais seguro. Se o jogador já está a salvo, não interfere.</p></div>
+    </div>
+    <dl class="medidas"><div><dt>golpes em 15 s com o mod, em 3 testes de tiros mirados</dt><dd>0, 1 e 0</dd></div><div><dt>golpes nos mesmos testes, parado e sem o mod</dt><dd>53, 60 e 51</dd></div></dl>
+    <p class="tecno"><b>Tecnologias:</b> Lua · planejamento de movimento por amostragem</p>
+    <details class="mais"><summary>Detalhes técnicos</summary><ul><li>16 direções, ficar parado e o comando do jogador são simulados por 15 quadros, com custo por perigo, terreno e desvio da intenção</li><li>O planejador não depende do jogo, então é testado fora dele</li><li>Um autoteste roda cenários dentro do jogo com a mesma sequência aleatória, com e sem o mod</li><li>Pontos fracos conhecidos: líquido no chão e alguns ataques de chefes</li></ul></details>
+    <p class="links codigo"><a href="https://iambot1193.github.io/autododge/">Ver o vídeo completo</a> <a href="https://github.com/iambot1193/autododge">Ver o código do autododge</a></p>
+
+    <div class="outro">
+      <h3>Um oponente de IA para jogo de luta</h3>
+      <p class="simples">A IA simula os golpes dos dois lados <strong>antes de escolher o dela</strong>.</p>
+      <div class="demo par">
+        <figure>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/yomi-ia-parado.webp">
+            <img src="img/yomi-ia.webp" width="640" height="360" loading="lazy" alt="Final de uma partida entre duas IAs no jogo Your Only Move Is HUSTLE">
+          </picture>
+          <figcaption>Final de uma partida de IA contra IA. O tempo em que ela pensa foi cortado.</figcaption>
+        </figure>
+      </div>
+      <p class="nota">Fork do mod General AI, de AxNoodle, publicado na Steam Workshop. Código escrito com ajuda de IA. O foco foi acabar com os travamentos, não vencer o original: no nível Hard, ganha cerca de 40% das partidas contra ele.</p>
+      <dl class="medidas"><div><dt>partidas automáticas seguidas sem crash</dt><dd>534</dd></div><div><dt>tempo mediano por decisão no Hard</dt><dd>0,9 s</dd></div><div><dt>pior decisão do mod original</dt><dd>13 s</dd></div></dl>
+      <p class="tecno"><b>Tecnologias:</b> GDScript · Godot 3.5 · Python</p>
+      <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Monta uma matriz com os melhores golpes de cada lado e sorteia pela estratégia mista (regret matching)</li><li>Testes A/B em lote, com semente fixa, pares espelhados e parada automática por SPRT</li><li>Ferramenta própria recupera a pilha de chamadas de um dump do Windows quando o jogo fecha sem registrar erro</li></ul></details>
+      <p class="links codigo"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3853844733">Ver na Steam Workshop</a> <a href="https://github.com/iambot1193/yomi-hustle-enemy-ai">Ver o código do Enemy AI</a></p>
+    </div>
+
+    <div class="outro">
+      <h3>TrackFeed: notícias por interesse</h3>
+      <p class="simples">Três fontes de notícia em um feed só, <strong>sem repetição</strong>.</p>
+      <div class="demo par">
+        <figure>
+          <a href="img/trackfeed.webp"><img src="img/trackfeed.webp" width="1200" height="675" loading="lazy" alt="Feed do TrackFeed com filtros por categoria e cartões de notícias"></a>
+          <figcaption>Feito como resposta a um desafio técnico.</figcaption>
+        </figure>
+      </div>
+      <p class="tecno"><b>Tecnologias:</b> TypeScript · Next.js · Prisma · PostgreSQL · Gemini</p>
+      <details class="mais"><summary>Detalhes técnicos</summary><ul><li>Classifica por palavra-chave e só chama a IA quando a categoria fica em dúvida</li><li>Sessão em cookie assinado, com expiração conferida no servidor; trocar a senha derruba as sessões antigas</li><li>Limite de tentativas de login guardado no banco, porque a aplicação roda sem servidor fixo</li></ul></details>
+      <p class="links codigo"><a href="https://trackfeed-inspo.vercel.app">Abrir o TrackFeed</a> <a href="https://github.com/iambot1193/TrackFeed">Ver o código do TrackFeed</a></p>
+    </div>
+
+    <div class="outro">
+      <h3>Também em andamento</h3>
+      <ul class="passos">
+        <li><h3>Cenas em realidade mista</h3><p>Um pedido em texto cria ou muda objetos 3D no Quest 3S, que se movem com as mãos. O comando por voz ainda não está pronto. WebXR. Código privado.</p></li>
+        <li><h3>Treino de piano</h3><p>Lê o teclado MIDI no navegador e mostra, por cor, se cada nota combina com o acorde. JavaScript. Uso próprio.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+// Começa tudo fechado. Um serviço aberto por vez; clicar de novo fecha. Sem JavaScript, tudo fica visível.
+const barra = document.querySelector('.botoes');
+const botoes = [...barra.children];
+const pagina = document.querySelector('main');
+const mostrar = id => botoes.forEach(b => {
+  const aberto = b.getAttribute('aria-controls') === id;
+  b.setAttribute('aria-expanded', aberto);
+  document.getElementById(b.getAttribute('aria-controls')).hidden = !aberto;
+});
+barra.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  // Segura a altura da página: sem isso, trocar por um conteúdo menor faria a tela pular.
+  pagina.style.minHeight = scrollY ? `${scrollY + innerHeight - pagina.offsetTop}px` : '';
+  mostrar(b.getAttribute('aria-expanded') === 'true' ? null : b.getAttribute('aria-controls'));
+});
+barra.hidden = false;
+mostrar(null);
+</script>
+
+</body>
+</html>
